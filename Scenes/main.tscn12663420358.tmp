@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bl1gmywrl8cxw"]
+
+[ext_resource type="Script" uid="uid://cp4fs57mj58dn" path="res://Scripts/terrain.gd" id="1_8gbba"]
+[ext_resource type="Script" uid="uid://jv56i1e8jneg" path="res://Scripts/creature.gd" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://bx7qy3uuu6srq" path="res://Scripts/camera_rig.gd" id="1_jjgbg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k4wfv"]
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(1, 0.6627451, 0.49411765, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kry3j"]
+frequency = 0.02
+fractal_octaves = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwyx4"]
+albedo_color = Color(0, 1, 0.3833332, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k4wfv"]
+material = SubResource("StandardMaterial3D_rwyx4")
+radius = 0.02
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e66mq"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k4wfv"]
+material = SubResource("StandardMaterial3D_e66mq")
+size = Vector3(0.01, 0.01, 0.01)
+
+[node name="Main" type="Node3D" unique_id=1239549806]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1256308994]
+environment = SubResource("Environment_0xm2m")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=445479832]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Terrain" type="MeshInstance3D" parent="." unique_id=1011337828]
+mesh = SubResource("PlaneMesh_k4wfv")
+surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
+script = ExtResource("1_8gbba")
+noise = SubResource("FastNoiseLite_kry3j")
+amplitude = 1.0
+
+[node name="Creature" type="Node3D" parent="." unique_id=155748095]
+script = ExtResource("1_bo1nx")
+aceleration = 0.5
+rotation_speed = 3.0
+
+[node name="Visual" type="MeshInstance3D" parent="Creature" unique_id=639045122]
+transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, -0.99999994, -8.742278e-08, -1, -4.3711385e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_k4wfv")
+
+[node name="Nose" type="MeshInstance3D" parent="Creature" unique_id=172460850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -0.05)
+mesh = SubResource("BoxMesh_k4wfv")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=1270652386 node_paths=PackedStringArray("creature")]
+script = ExtResource("1_jjgbg")
+creature = NodePath("../Creature")
+
+[node name="Pitch" type="Node3D" parent="CameraRig" unique_id=1804300836]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 1, 1)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/Pitch" unique_id=857226149]

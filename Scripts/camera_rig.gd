@@ -21,11 +21,11 @@ func _process(delta: float) -> void:
 		target_yaw -= rotation_speed * delta
 	if Input.is_action_pressed("cam_north"):
 		target_yaw = 0
-	wrapf(target_yaw, -PI, PI)
+	target_yaw = wrapf(target_yaw, -PI, PI)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
-		if not event.pressed : pass
+		if not event.pressed : return
 		match event.button_index:
 			MOUSE_BUTTON_WHEEL_UP:
 				self.get_child(0).position.y /= 0.9

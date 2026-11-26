@@ -1,6 +1,7 @@
 extends Node3D
 
 @onready var Cam : Node3D = $"../CameraRig"
+@onready var terrain : MeshInstance3D = $"../Terrain"
 
 @export_category("Movement")
 @export_enum("V1", "V2") var ControlSystem : int
@@ -40,3 +41,4 @@ func _process(delta: float) -> void:
 											0,
 											cos(self.rotation.y)
 										) * delta * speed
+	self.position.y = terrain.height_at(self.position.x, self.position.z)

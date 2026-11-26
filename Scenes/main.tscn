@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bl1gmywrl8cxw"]
 
+[ext_resource type="Script" uid="uid://cp4fs57mj58dn" path="res://Scripts/terrain.gd" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://jv56i1e8jneg" path="res://Scripts/creature.gd" id="1_bo1nx"]
 [ext_resource type="Script" uid="uid://bx7qy3uuu6srq" path="res://Scripts/camera_rig.gd" id="1_jjgbg"]
 
@@ -16,7 +17,14 @@ sky = SubResource("Sky_ig7tw")
 glow_enabled = true
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_k4wfv"]
-size = Vector2(10, 10)
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8gbba"]
+albedo_color = Color(1, 0.6627451, 0.49411765, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kry3j"]
+frequency = 0.02
+fractal_octaves = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwyx4"]
 albedo_color = Color(0, 1, 0.3833332, 1)
@@ -44,14 +52,10 @@ shadow_enabled = true
 
 [node name="Terrain" type="MeshInstance3D" parent="." unique_id=1011337828]
 mesh = SubResource("PlaneMesh_k4wfv")
-
-[node name="Collider" type="StaticBody3D" parent="Terrain" unique_id=258045976]
-
-[node name="CollisionPolygon3D" type="CollisionPolygon3D" parent="Terrain/Collider" unique_id=469575560]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-depth = 0.0
-polygon = PackedVector2Array(5, 5, -5, 5, -5, -5, 5, -5)
-debug_color = Color(0, 0.5950001, 0.7, 0.56078434)
+surface_material_override/0 = SubResource("StandardMaterial3D_8gbba")
+script = ExtResource("1_8gbba")
+noise = SubResource("FastNoiseLite_kry3j")
+amplitude = 2.5
 
 [node name="Creature" type="Node3D" parent="." unique_id=155748095]
 script = ExtResource("1_bo1nx")
@@ -71,6 +75,6 @@ script = ExtResource("1_jjgbg")
 creature = NodePath("../Creature")
 
 [node name="Pitch" type="Node3D" parent="CameraRig" unique_id=1804300836]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 1, 1)
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig/Pitch" unique_id=857226149]
