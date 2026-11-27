@@ -1,5 +1,8 @@
 extends Node3D
 
+@onready var pitch : Node3D = self.get_child(0)
+@onready var cam : Camera3D = pitch.get_child(0)
+
 @export var creature : Node3D
 @export var rotation_speed : float = 3
 var target_yaw : float = 0
@@ -27,23 +30,19 @@ func _process(delta: float) -> void:
 	target_yaw = wrapf(target_yaw, -PI, PI)
 	
 	if Input.is_action_pressed("cam_pitch_up"):
-		self.get_child(0).rotation.x += rotation_speed * delta
+		pitch.rotation.x += rotation_speed * delta
 	if Input.is_action_pressed("cam_pitch_down"):
-		self.get_child(0).rotation.x -= rotation_speed * delta
-	self.get_child(0).rotation.x = clamp(self.get_child(0).rotation.x, -PI/2, PI/2)
+		pitch.rotation.x -= rotation_speed * delta
+	pitch.rotation_degrees.x = clamp(pitch.rotation_degrees.x, -80, -15)
 	
-	self.get_child(0).position.y = clamp(self.get_child(0).position.y, min_dist, max_dist + k*creature.position.y)
-	self.get_child(0).position.z = clamp(self.get_child(0).position.z, min_dist, max_dist + k*creature.position.y)
+	cam.position.z = clamp(cam.position.z, min_dist, max_dist + k*creature.position.y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if not event.pressed : return
 		match event.button_index:
 			MOUSE_BUTTON_WHEEL_DOWN:
-				self.get_child(0).position.y /= 0.9
-				self.get_child(0).position.z /= 0.9
+				cam.position.z /= 0.9
 			MOUSE_BUTTON_WHEEL_UP:
-				self.get_child(0).position.y *= 0.9
-				self.get_child(0).position.z *= 0.9
-		self.get_child(0).position.y = roundf(self.get_child(0).position.y * 100) / 100
-		self.get_child(0).position.z = roundf(self.get_child(0).position.z * 100) / 100
+				cam.position.z *= 0.9
+		cam.position.z = roundf(cam.position.z * 100) / 100

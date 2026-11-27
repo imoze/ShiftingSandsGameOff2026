@@ -22,6 +22,14 @@ glow_enabled = true
 fog_enabled = true
 fog_light_color = Color(1, 0.6627451, 0.49411765, 1)
 fog_density = 0.015
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 100.0
+
+[sub_resource type="FogMaterial" id="FogMaterial_k4wfv"]
+density = 0.45
+albedo = Color(1, 0.6627451, 0.49411765, 1)
+edge_fade = 0.79999876
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_k4wfv"]
 size = Vector2(100, 100)
@@ -34,7 +42,7 @@ frequency = 0.02
 fractal_octaves = 3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwyx4"]
-albedo_color = Color(0, 1, 0.3833332, 1)
+albedo_color = Color(0.27056554, 0.6001058, 0.9999804, 1)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_k4wfv"]
 material = SubResource("StandardMaterial3D_rwyx4")
@@ -52,6 +60,26 @@ size = Vector3(0.01, 0.01, 0.01)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1256308994]
 environment = SubResource("Environment_0xm2m")
+
+[node name="Fog1" type="FogVolume" parent="WorldEnvironment" unique_id=173933183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, -65)
+size = Vector3(140, 50, 50)
+material = SubResource("FogMaterial_k4wfv")
+
+[node name="Fog2" type="FogVolume" parent="WorldEnvironment" unique_id=404945790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65, -10, 0)
+size = Vector3(50, 50, 140)
+material = SubResource("FogMaterial_k4wfv")
+
+[node name="Fog3" type="FogVolume" parent="WorldEnvironment" unique_id=2132342700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 65)
+size = Vector3(140, 50, 50)
+material = SubResource("FogMaterial_k4wfv")
+
+[node name="Fog4" type="FogVolume" parent="WorldEnvironment" unique_id=1455295614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, -10, 0)
+size = Vector3(50, 50, 140)
+material = SubResource("FogMaterial_k4wfv")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=445479832]
 transform = Transform3D(-4.371139e-08, 0.22495104, -0.97437006, 0, 0.97437006, 0.22495104, 1, 9.832922e-09, -4.259107e-08, 0, 0, 0)
@@ -81,6 +109,7 @@ script = ExtResource("1_jjgbg")
 creature = NodePath("../Creature")
 
 [node name="Pitch" type="Node3D" parent="CameraRig" unique_id=1804300836]
-transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig/Pitch" unique_id=857226149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)

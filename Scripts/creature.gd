@@ -2,6 +2,8 @@ extends Node3D
 
 @onready var Cam : Node3D = $"../CameraRig"
 @onready var terrain : MeshInstance3D = $"../Terrain"
+@onready var x_limiter : float = terrain.size.x/2 * 0.9
+@onready var z_limiter : float = terrain.size.y/2 * 0.9
 
 @export_category("Movement")
 @export var speed : float = 1
@@ -23,7 +25,7 @@ func _process(delta: float) -> void:
 	else:
 		actual_speed = 0
 	self.position += actual_speed * delta * Vector3(v2.x, 0, v2.y).rotated(Vector3(0,1,0), Cam.rotation.y)
-	self.position.x = clamp(self.position.x, -terrain.size.x/2, terrain.size.x/2)
-	self.position.z = clamp(self.position.z, -terrain.size.y/2, terrain.size.y/2)
+	self.position.x = clamp(self.position.x, -x_limiter, x_limiter)
+	self.position.z = clamp(self.position.z, -z_limiter, z_limiter)
 	self.position.y = terrain.height_at(self.position.x, self.position.z)
 	self.rotation.y = rotate_toward(self.rotation.y, target_angle, rotation_speed*delta)

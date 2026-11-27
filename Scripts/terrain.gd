@@ -2,7 +2,7 @@ extends MeshInstance3D
 
 @export var noise : FastNoiseLite
 @export var amplitude : float
-@export var size : Vector2 = Vector2(100, 100)
+@export var size : Vector2 = Vector2(150, 150)
 @export var cell : float = 0.5
 @export var uv_scale : float = 1 
 
