@@ -30,12 +30,12 @@ func _process(delta: float) -> void:
 	target_yaw = wrapf(target_yaw, -PI, PI)
 	
 	if Input.is_action_pressed("cam_pitch_up"):
-		pitch.rotation.x += rotation_speed * delta
-	if Input.is_action_pressed("cam_pitch_down"):
 		pitch.rotation.x -= rotation_speed * delta
+	if Input.is_action_pressed("cam_pitch_down"):
+		pitch.rotation.x += rotation_speed * delta
 	pitch.rotation_degrees.x = clamp(pitch.rotation_degrees.x, -80, -15)
 	
-	cam.position.z = clamp(cam.position.z, min_dist, max_dist + k*creature.position.y)
+	#cam.position.z = clamp(cam.position.z, min_dist, max_dist + k*creature.position.y)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

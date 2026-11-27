@@ -1,0 +1,6 @@
+[gd_resource type="FogMaterial" format=3 uid="uid://qtqco24jotjw"]
+
+[resource]
+density = 0.45
+albedo = Color(1, 0.6627451, 0.49411765, 1)
+edge_fade = 0.79999876

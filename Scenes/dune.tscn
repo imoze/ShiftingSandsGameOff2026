@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dk4nlf8ov5vjx"]
+
+[ext_resource type="Script" uid="uid://dv0u5mv1elotn" path="res://Scripts/dune.gd" id="1_8wj15"]
+[ext_resource type="Material" uid="uid://b157vpfc3c13y" path="res://Materials/sand.tres" id="2_e7u4f"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ynf5e"]
+
+[node name="Dune" type="Node3D" unique_id=2122135305]
+script = ExtResource("1_8wj15")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1851518332]
+mesh = SubResource("PlaneMesh_ynf5e")
+surface_material_override/0 = ExtResource("2_e7u4f")

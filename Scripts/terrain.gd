@@ -16,7 +16,7 @@ func _process(delta: float) -> void:
 	pass
 
 
-func build_mesh():
+func build_mesh() -> void:
 	var W : int = size.y/cell+1
 	var ST = SurfaceTool.new()
 	ST.begin(Mesh.PRIMITIVE_TRIANGLES)
