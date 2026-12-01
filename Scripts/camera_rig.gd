@@ -17,25 +17,34 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.position = creature.position
-	
-	self.rotation.y = rotate_toward(self.rotation.y, target_yaw, rotation_speed*delta)
-	
-	if Input.is_action_pressed("cam_left"):
-		target_yaw += rotation_speed * delta
-	if Input.is_action_pressed("cam_right"):
-		target_yaw -= rotation_speed * delta
-	if Input.is_action_pressed("cam_north"):
-		target_yaw = 0
-	target_yaw = wrapf(target_yaw, -PI, PI)
-	
-	if Input.is_action_pressed("cam_pitch_up"):
-		pitch.rotation.x -= rotation_speed * delta
-	if Input.is_action_pressed("cam_pitch_down"):
-		pitch.rotation.x += rotation_speed * delta
-	pitch.rotation_degrees.x = clamp(pitch.rotation_degrees.x, -80, -15)
-	
-	#cam.position.z = clamp(cam.position.z, min_dist, max_dist + k*creature.position.y)
+	match creature.state:
+		creature.State.NORMAL:
+			self.position = creature.position
+			
+			self.rotation.y = rotate_toward(self.rotation.y, target_yaw, rotation_speed*delta)
+			
+			if Input.is_action_pressed("cam_left"):
+				target_yaw += rotation_speed * delta
+			if Input.is_action_pressed("cam_right"):
+				target_yaw -= rotation_speed * delta
+			if Input.is_action_pressed("cam_north"):
+				target_yaw = 0
+			target_yaw = wrapf(target_yaw, -PI, PI)
+			
+			if Input.is_action_pressed("cam_pitch_up"):
+				pitch.rotation.x -= rotation_speed * delta
+			if Input.is_action_pressed("cam_pitch_down"):
+				pitch.rotation.x += rotation_speed * delta
+			pitch.rotation_degrees.x = clamp(pitch.rotation_degrees.x, -80, -15)
+			
+			#cam.position.z = clamp(cam.position.z, min_dist, max_dist + k*creature.position.y)
+		
+		creature.State.COVERED:
+			var target : Vector3
+			target = creature.covered_by.position
+			target.y = creature.covered_by.position.y + creature.covered_by.height * $"..".uncover_coef
+			
+			self.position = self.position.move_toward(target, delta)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

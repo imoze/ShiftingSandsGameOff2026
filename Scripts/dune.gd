@@ -77,3 +77,7 @@ func local_height(x: float, z: float) -> float:
 func height_at(x: float, z: float) -> float:
 	var local = to_local(Vector3(x, 0, z))
 	return local_height(local.x, local.z) + global_position.y
+
+func is_on_pike(pos: Vector3) -> bool:
+	pos = to_local(pos)
+	return pos.z > depth*pre_vave - depth/2 and pos.z <= depth*vave_pike - depth/2
